@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><span style='color:#e74c3c;'>Computer</span> Systems Engineering</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        header {
+    background-color: #2c3e50;
+    color: white;
+    padding: 8px 20px; /* Reduced padding to make the header shorter */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header .logo {
+    display: flex;
+    align-items: center;
+}
+
+header .logo .logo-image {
+    width: 50px;
+    height: 50px;
+    margin-right: 10px;
+    border-radius: 50%;
+}
+
+/* Navigation Styling */
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+nav ul li {
+    margin: 0 10px; /* Reduced margin between items */
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    padding: 6px 12px; /* Reduced padding to make the items smaller */
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+nav ul li a:hover {
+    background-color: #34495e;
+}
+       
+        .hero {
+            background: url('/uploads/Home page.jpg') no-repeat center center/cover;
+            height: 450px;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5em;
+            margin: 0;
+        }
+
+        .hero p {
+            font-size: 1.5em;
+            margin: 15px 0;
+        }
+
+        .hero a {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: #e74c3c;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 1.2em;
+            transition: background-color 0.3s ease;
+        }
+
+        .hero a:hover {
+            background-color: #c0392b;
+        }
+
+        section {
+            padding: 50px 30px;
+            text-align: center;
+        }
+
+        section h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .about-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+            text-align: left;
+        }
+
+        .about-text p {
+            font-size: 1.2em;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+        }
+
+        .about-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .card {
+            flex: 1 1 calc(50% - 20px); /* Adjust width for two rows */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            background: white;
+            text-align: left;
+            max-width: 400px;
+        }
+
+        .card img {
+            width: 100%;
+            height: auto;
+            border-bottom: 2px solid #e74c3c;
+        }
+
+        .card h3 {
+            padding: 10px;
+            font-size: 1.5em;
+            color: #2c3e50;
+        }
+
+        .card p {
+            padding: 0 10px 10px;
+            font-size: 1em;
+            color: #555;
+        }
+        .customer-review-btn {
+        text-align: center;
+        margin-top: 40px;
+    }
+
+    .review-btn {
+        display: inline-block;
+        padding: 10px 20px;
+        background-color: #e74c3c;
+        color: #fff;
+        text-decoration: none;
+        font-size: 16px;
+        border-radius: 5px;
+        transition: background-color 0.3s;
+    }
+
+    .review-btn:hover {
+        background-color: #c0392b;
+    }
+ /* Portfolio Styles */
+ .portfolio-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            padding: 20px 0;
+        }
+
+        .portfolio-card {
+            flex: 1 1 calc(33% - 20px); /* Adjust for three cards in a row */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            background: rgb(213, 223, 223);
+            text-align: left;
+            max-width: 350px;
+            margin-bottom: 20px;
+        }
+
+        .portfolio-card img {
+            width: 100%;
+            height: auto;
+            border-bottom: 2px solid #e74c3c;
+        }
+
+        .portfolio-info {
+            padding: 15px;
+        }
+
+        .portfolio-info h3 {
+            font-size: 1.5em;
+            margin: 10px 0;
+            color: #2c3e50;
+        }
+
+        .portfolio-info p {
+            font-size: 1em;
+            color: #555;
+        }
+
+        .portfolio-link {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 15px;
+            background-color: #e74c3c;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .portfolio-link:hover {
+            background-color: #c0392b;
+        }
+        .testimonial-section {
+      background-color: #c1afaa;
+      padding: 50px 20px;
+      text-align: center;
+    }
+
+    .testimonial-section h2 {
+      color: #e74c3c;
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    .testimonial-container {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .testimonial-card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      width: 300px;
+    }
+
+    .testimonial-card img {
+      border-radius: 50%;
+      width: 80px;
+      height: 80px;
+    }
+
+    .testimonial-card p {
+      font-size: 14px;
+      color: #555;
+    }
+
+    .testimonial-card .name {
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    .testimonial-card .role {
+      font-size: 12px;
+      color: #999;
+    }
+
+    .star {
+      color: #f1c40f;
+    }
+    
+    .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            color: #333;
+        }
+
+        .header .tag {
+            display: inline-block;
+            background-color: #e74c3c;
+            color: #fff;
+            padding: 5px 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .blog-grid {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .blog-card {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            width: 300px;
+            transition: transform 0.3s;
+        }
+
+        .blog-card:hover {
+            transform: scale(1.05);
+        }
+
+        .blog-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .blog-card .content {
+            padding: 15px;
+        }
+
+        .blog-card .content h3 {
+            font-size: 1.2rem;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .blog-card .content p {
+            font-size: 0.9rem;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .blog-card .content a {
+            display: inline-block;
+            margin-top: 10px;
+            color: #e74c3c;
+            text-decoration: none;
+        }
+
+        .blog-card .content a:hover {
+            text-decoration: underline;
+        }
+       
+        
+        .header12 {
+  background-color: #ccc7db;
+  text-align: center;
+  padding: 20px;
+}
+
+
+/* Header Section */
+.contact-header {
+  text-align: center;
+  background-color: #ccc7db;
+  padding: 20px 0;
+}
+
+.contact-header h1 {
+  margin: 0;
+  font-size: 24px;
+  color: #333;
+}
+
+/* Contact Section */
+.contact-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 20px 10%;
+  gap: 20px;
+}
+
+/* Contact Info Section */
+.contact-info {
+  width: 30%;
+}
+
+.contact-info h2 {
+  font-size: 18px;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.contact-info p {
+  font-size: 14px;
+  margin: 5px 0;
+}
+
+.contact-info ul {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+}
+
+.contact-info ul li {
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+/* Contact Form Section */
+.contact-form {
+  width: 65%;
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-group {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.form-group input,
+.form-group textarea {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+textarea {
+  resize: none;
+}
+
+button {
+  align-self: flex-start;
+  background-color: #d4313f;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #c02c35;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+  .contact-wrapper {
+    flex-direction: column;
+    padding: 10px;
+  }
+
+  .contact-info {
+    width: 100%;
+  }
+
+  .contact-form {
+    width: 100%;
+  }
+}
+
+.footer {
+    background-color: #2c3e50;
+    color: #fff;
+    padding: 20px 10%;
+    font-family: Arial, sans-serif;
+  }
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-logo {
+    text-align: center;
+}
+
+.logo-image {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 10px;
+    background: none;
+    border-radius: 50%;
+}
+
+.footer-logo h2 {
+    font-size: 16px;
+    margin: 0;
+}
+
+.footer-services, .footer-contact {
+    max-width: 200px;
+}
+
+.footer-services h3, .footer-contact h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: red;
+}
+
+.footer-services ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-services ul li {
+    margin: 5px 0;
+}
+
+.footer-services ul li a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.footer-services ul li a:hover {
+    text-decoration: underline;
+}
+
+.footer-contact p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+.footer-copyright {
+    text-align: center;
+    margin-top: 20px;
+    border-top: 1px solid #fff;
+    padding-top: 10px;
+    font-size: 14px;
+}
+  
+        /* Responsive Design */
+        @media (min-width: 1024px) {
+            .hero {
+                height: 650px;
+            }
+
+            .hero h1 {
+                font-size: 4em;
+            }
+
+            .hero p {
+                font-size: 1.8em;
+            }
+
+            .hero a {
+                font-size: 1.5em;
+            }
+        }
+
+       
+
+
+
+
+    </style>
+</head>
+<body>
+  <!-- Header -->
+  
+</body>
+
+<header class="header">
+    <div class="logo">
+      <a href="#home">
+        <img src="/uploads/Logo.webp" alt="Logo" class="logo-image">
+      </a>
+    </div>
+    <nav class="navbar">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about-us">About Us</a></li>
+        <li><a href="#services">Services</a></li>
+        <!-- <li><a href="../events#services">Events</a></li> -->
+        <!-- <li><a href="#feedback">Feedback</a></li> -->
+        <li><a href="/feed/fetch">Feedback</a></li>
+        <li><a href="#blog">Article</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <!-- <li><a href="/feedback">Feedbackform</a></li> -->
+        <!-- <li><a href="/feed">Feed</a></li> -->
+        <li><a href="/upcoming-events">
+          Events
+        </a></li>
+        <li><a href="/gallery">Gallery</a><li></li>
+        <!-- <li><a href="#contact">Contact</a></li> -->
+        <li><a href="/login">Admin login</a><li></li>
+        <!-- <a href="/signup">Signup</a>  -->
+        <!-- <li><a href="/upcoming-events">
+          upcoming -->
+        </a></li>
+        
+      </ul>
+    </nav>
+  </header>
+    <section class="hero" id="home">
+        <div>
+            <h1> Ai<span style='color:#e74c3c;'> Software </span> Solutions </h1>
+            <p>Providing innovative software solutions for industries worldwide.</p>
+            <a href="#contact">Contact Us</a>
+        </div>
+    </section>
+
+    <section id="about-us">
+        <h2>About Us</h2>
+        <div class="about-container">
+            <div class="about-text">
+                <p>
+                    At <strong>Computer Systems Engineering</strong>, we believe in innovation and excellence.
+                    Our team is dedicated to designing and implementing solutions that simplify complex processes.
+                    With years of experience, we specialize in delivering state-of-the-art software solutions for businesses
+                    of all scales. We continuously strive to stay ahead of the technology curve to ensure success for our clients.
+                </p>
+            </div>
+            <div class="about-image">
+                <img src="/uploads/About us.webp" alt="About Us Image">
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <h2>Our Solutions</h2>
+        <div class="card-container">
+            <div class="card">
+              <a href="/Service1">
+                <img src="/uploads/web development home page.png" alt="Web Development">
+                <h3>Web Development</h3> </a>
+                <p>Responsive and user-friendly web design to boost brand presence.</p>
+            
+            </div>
+            <div class="card">
+              <a href="/Service2">
+                <img src="/uploads/Seo marketing home page.jpg" alt="Seo Marketing">
+                <h3>SEO Marketing</h3> </a>
+                <p>Reach your audience with targeted campaigns and boost your digital presence.</p>
+            </div>
+            
+            <div class="card">
+              <a href="/Service3">
+                <img src="/uploads/Software Development Home page.jpg" alt="Software Development">
+                <h3>Software Development</h3> </a>
+                <p>Custom software tailored to your business needs can significantly enhance your efficiency and competitiveness.</p>
+            </div>
+            <div class="card">
+              <a href="/Service5">
+                <img src="uploads/Digital Marketing Home page.webp" alt="Digital Marketing">
+                <h3>Digital Marketing</h3> </a>
+                <p>Reach your audience with targeted campaigns and boost your digital presence.</p>
+            </div>
+            <div class="card">
+              <a href="/service4">
+                <img src="/uploads/digital.home.jpg" alt="E-commerce solutions">
+                <h3>E-commerece Solutions</h3> </a>
+                <p>E-commerce platform is essential for businesses aiming to reach a wider audience and boost sales.</p>
+            </div>
+            <div class="customer-review-btn">
+              <a href="/feed" class="review-btn">Customer Reviews</a>
+
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2>Our Projects</h2>
+        <p>Our portfolio of successful projects that showcase our expertise in delivering results.</p>
+        <div class="portfolio-container">
+            <!-- Project 1 -->
+            <div class="portfolio-card">
+            
+                <div class="portfolio-info">
+                    <h3>Web Development</h3>
+                    <p>Responsive and user-friendly web design to boost brand presence.</p>
+                
+                </div>
+            </div>
+            <!-- Project 2 -->
+            <div class="portfolio-card">
+               
+                <div class="portfolio-info">
+                    <h3>E-commerce solution</h3>
+                    <p>Built a E-commerce platform Solution is to provide actionable insights for business growth and decision-making.</p>
+                
+                </div>
+            </div>
+            <!-- Project 3 -->
+            <div class="portfolio-card">
+                
+                <div class="portfolio-info">
+                    <h3>Data Analytics Platform</h3>
+                    <p>Built a scalable data analytics platform to provide actionable insights for business growth and decision-making.</p>
+            
+                </div>
+            </div>
+        </div>
+    </section>
+    
+
+    <section id="feedback">
+
+        <h2>Testimonial</h2>
+        <p>"Their solutions revolutionized our workflow and increased efficiency by 50%!" - A Happy Client</p>
+        <section id="feedback" class="feedback-section">
+            <div class="testimonial-section">
+                <h2>What Happy Clients Say</h2>
+                <div class="testimonial-container">
+                  <div class="testimonial-card">
+                    <img src="/uploads/Testimonial image 1.jpg" alt="Client">
+                    <p>""Working with Ai Software Solution has been an absolute game-changer for our business. Their team's expertise and dedication to delivering high-quality solutions have significantly improved our operational efficiency and customer experience."</p>
+                    <div class="name">Sarah Brown</div>
+                    <div class="role">Designer, ab Company</div>
+                    <div class="rating">
+                      <span class="star">&#9733;</span>
+                      <span class="star">&#9733;</span>
+                      <span class="star">&#9733;</span>
+                      <span class="star">&#9733;</span>
+                      <span class="star">&#9734;</span>
+                  </div>
+                  </div>
+
+                  <div class="testimonial-card">
+                    <img src="/uploads/Testimonial image  2.jpeg" alt="Client">
+                    <p>"The software solutions provided by Ai have streamlined our processes and exceeded our expectations. Their commitment to excellence is unmatched."</p>
+                    <div class="name">john Smith</div>
+                    <div class="role">CEO, XYZ Company</div>
+                    <div class="rating">
+                      <span class="star">&#9733;</span>
+                      <span class="star">&#9733;</span>
+                      <span class="star">&#9733;</span>
+                      <span class="star">&#9733;</span>
+                      <span class="star">&#9734;</span>
+                  </div>
+
+                  
+            
+
+
+                  </div>
+            
+                  <div class="testimonial-card">
+                    <img src="/uploads/Testimonial Image 3.webp" alt="Client">
+                    <p>"The software solutions from Ai have significantly improved our processes and surpassed our expectations."</p>
+                    <div class="name">Adam Swift</div>
+                    <div class="role">Developer, jr Company</div>
+                    <div class="rating">
+                      <span class="star">&#9733;</span>
+                      <span class="star">&#9733;</span>
+                      <span class="star">&#9733;</span>
+                      <span class="star">&#9733;</span>
+                      <span class="star">&#9734;</span>
+                  </div>
+                  
+                  </div>
+                </div>
+              </div>
+              </div>
+              
+
+          
+            
+            <section id="blog">
+    <div class="container">
+        <div class="header1">
+            <h2>Articles</h2>
+        
+        </div>
+
+        <div class="blog-grid">
+            <div class="blog-card">
+                <img src="/uploads/Blog Image 1.png" alt="Blog Image">
+                <div class="content">
+                    <h3>Software Tools Sales & Marketing</h3>
+                    <p>Discover essential tools to streamline workflows, enhance customer engagement, and boost .</p>
+                    <a href="/article1">Read More</a>
+                </div>
+            </div>
+
+            <div class="blog-card">
+                <img src="/uploads/Blog page 2.jpeg" alt="Blog Image">
+                <div class="content">
+                    <h3>Risk Management</h3>
+                    <p>Learn how to protect your business from cyber threats in the digital age with these essential tips.</p>
+                    <a href="/article2">Read More</a>
+                </div>
+            </div>
+
+            <div class="blog-card">
+                <img src="/uploads/Blog image 3.jpg" alt="Blog Image">
+                <div class="content">
+                    <h3>Software Development</h3>
+                    <p>A practical guide to finding the perfect software to meet your small business needs.</p>
+                    <a href="/article3">Read More</a>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+  <section id="contact">
+    <div class="contact-header">
+      <h2>Contact us</h2>
+    </div>
+
+    <div class="contact-wrapper">
+      <!-- Get In Touch Section -->
+      <div class="contact-info">
+        <h2>Get In Touch</h2>
+        <p><strong>Call:</strong> +9779808283909</p>
+        <ul>
+          <li>📞 WhatsApp</li>
+          <li>🔗 LinkedIn</li>
+          <li>📘 Facebook</li>
+          <li>🐦 Twitter</li>
+        </ul>
+      </div>
+
+      <!-- Form Section -->
+      <!-- <div class="contact-form">
+        <form>
+          <div class="form-group">
+            <input type="text" id="first-name" placeholder="First Name" required>
+            <input type="text" id="last-name" placeholder="Last Name" required>
+          </div>
+          <div class="form-group">
+            <input type="text" id="phone-number" placeholder="Phone Number" required>
+            <input type="email" id="email" placeholder="Email" required>
+          </div>
+          <div class="form-group">
+            <input type="text" id="country-name" placeholder="Country Name" required>
+            <input type="text" id="company-name" placeholder="Company Name">
+          </div>
+          <div class="form-group">
+            <input type="text" id="job-title" placeholder="Job Title">
+          </div>
+          <div class="form-group">
+            <textarea id="job-description" placeholder="Job Description" rows="2"></textarea>
+          </div>
+          <div class="form-group">
+            <textarea id="message" placeholder="Inquiries or Message" rows="4" required></textarea>
+          </div>
+          <button type="submit">Submit</button>
+        </form>
+      </div> -->
+      <!-- <div class="contact-form">
+        <form id="contactForm" action="/api/post/contact" method="POST">
+            <div class="form-group">
+                <input type="text" name="name" id="first-name" placeholder="First Name" required>
+                <input type="text" name="lastName" id="last-name" placeholder="Last Name" required>
+            </div>
+            <div class="form-group">
+                <input type="text" name="phone" id="phone-number" placeholder="Phone Number" required>
+                <input type="email" name="email" id="email" placeholder="Email" required>
+            </div>
+            <div class="form-group">
+                <input type="text" name="country" id="country-name" placeholder="Country Name" required>
+                <input type="text" name="companyName" id="company-name" placeholder="Company Name">
+            </div>
+            <div class="form-group">
+                <input type="text" name="job_title" id="job-title" placeholder="Job Title">
+            </div>
+            <div class="form-group">
+                <textarea name="job_description" id="job-description" placeholder="Job Description" rows="2"></textarea>
+            </div>
+            <div class="form-group">
+                <textarea name="customer_inquiries" id="message" placeholder="Inquiries or Message" rows="4" required></textarea>
+            </div>
+            <button type="submit">Submit</button>
+        </form>
+    </div> -->
+
+    <div class="contact-form">
+      <form id="contactForm" onsubmit="submitForm(event)">
+          <div class="form-group">
+              <input type="text" name="name" id="first-name" placeholder="First Name" required>
+              <input type="text" name="lastName" id="last-name" placeholder="Last Name" required>
+          </div>
+          <div class="form-group">
+              <input type="text" name="phone" id="phone-number" placeholder="Phone Number" required>
+              <input type="email" name="email" id="email" placeholder="Email" required>
+          </div>
+          <div class="form-group">
+              <input type="text" name="country" id="country-name" placeholder="Country Name" required>
+              <input type="text" name="companyName" id="company-name" placeholder="Company Name">
+          </div>
+          <div class="form-group">
+              <input type="text" name="job_title" id="job-title" placeholder="Job Title">
+          </div>
+          <div class="form-group">
+              <textarea name="job_description" id="job-description" placeholder="Job Description" rows="2"></textarea>
+          </div>
+          <div class="form-group">
+              <textarea name="customer_inquiries" id="message" placeholder="Inquiries or Message" rows="4" required></textarea>
+          </div>
+          <button type="submit">Submit</button>
+      </form>
+      <div id="responseMessage" style="display: none; margin-top: 10px;"></div>
+  </div>
+  <script>
+  
+  async function submitForm(event) {
+    event.preventDefault(); // Prevent default form submission
+
+    const form = document.getElementById("contactForm");
+    const formData = new FormData(form);
+
+    const data = {};
+    formData.forEach((value, key) => {
+        data[key] = value; // Convert FormData to a plain object
+    });
+
+    const responseMessage = document.getElementById("responseMessage");
+
+    try {
+        const response = await fetch("/api/post/contact", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data), // Send JSON payload
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+            responseMessage.style.color = "green";
+            responseMessage.textContent = result.message; // Success message
+        } else {
+            responseMessage.style.color = "red";
+            responseMessage.textContent = result.message; // Error message
+        }
+    } catch (error) {
+        responseMessage.style.color = "red";
+        responseMessage.textContent = "An error occurred. Please try again.";
+    }
+
+    responseMessage.style.display = "block"; // Show the message
+}
+</script>
+
+    
+    </div>
+  </section>
+
+  
+  
+  <footer class="footer">
+    <div class="footer-container">
+      <!-- Logo Section -->
+      <div class="footer-logo">
+        <img src="/uploads/Logo.webp" alt="Logo" class="logo-image">
+        <h2>SOFTWARE SOLUTIONS</h2>
+      </div>
+  
+      <!-- Services Section -->
+      <div class="footer-services">
+        <h3>Our Services</h3>
+        <ul>
+          <li><a href="Service1.html">web-development</a></li>
+          <li><a href="Service2.html">SEO Marketing</a></li>
+          <li><a href="Service3.html">Software Development</a></li>
+          <li><a href="service4.html">Digital Marketing</a></li>
+          <li><a href="Service5.html">E-commerce</a></li>
+        </ul>
+      </div>
+  
+      <!-- Contact Section -->
+      <div class="footer-contact">
+        <h3>Contact Us</h3>
+        <p><strong>Call:</strong> +9779808283909</p>
+        <p><strong>Email:</strong> info@software.com</p>
+      </div>
+    </div>
+  
+    <!-- Copyright Section -->
+    <div class="footer-copyright">
+      <p>&copy;2024.Ai Software Solutions, All Rights Reserved.</p>
+    </div>
+</footer>
+</body>
+</html>

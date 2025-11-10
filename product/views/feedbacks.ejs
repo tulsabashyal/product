@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedbacks</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    .page-title {
+      text-align: center;
+      margin-top: 50px;
+      color: #333;
+      font-size: 2.5em;
+      margin-bottom: 30px;
+    }
+
+    .feedbacks-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 20px;
+    }
+
+    .feedbacks-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 30px;
+      width: 100%;
+      max-width: 1200px;
+    }
+
+    .feedback-card {
+      background-color: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      transition: transform 0.3s ease;
+    }
+
+    .feedback-card:hover {
+      transform: scale(1.05);
+    }
+
+    .feedback-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .feedback-header h3 {
+      font-size: 1.4em;
+      margin: 0;
+      color: #007BFF;
+    }
+
+    .feedback-date {
+      font-size: 0.9em;
+      color: #aaa;
+    }
+
+    .feedback-body {
+      margin-bottom: 20px;
+    }
+
+    .feedback-body p {
+      font-size: 1.1em;
+      color: #333;
+    }
+
+    .feedback-footer {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-reply {
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .btn-reply:hover {
+      background-color: #0056b3;
+    }
+
+    .btn-reply:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body>
+  <div class="feedbacks-container">
+    <h1 class="page-title">Customer Feedbacks</h1>
+    <div class="feedbacks-cards">
+      <% feedbacks.forEach(feedback => { %>
+        <div class="feedback-card">
+          <div class="feedback-header">
+            <h3><%= feedback.name %> - <%= feedback.company %></h3>
+            <p class="feedback-date"><%= new Date(feedback.createdAt).toLocaleDateString() %></p>
+          </div>
+          <div class="feedback-body">
+            <p><strong>Service:</strong> <%= feedback.service %></p>
+            <p><strong>Rating:</strong> <%= feedback.rating %> / 5</p>
+            <p><strong>Feedback:</strong></p>
+            <p><%= feedback.feedback %></p>
+          </div>
+          <div class="feedback-footer">
+            <button class="btn-reply">Reply</button> <!-- Optional: Add reply button or any other action -->
+          </div>
+        </div>
+      <% }); %>
+    </div>
+  </div>
+</body>
+</html>

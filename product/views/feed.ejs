@@ -1,0 +1,335 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Reviews and Feedback</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f9f9f9;
+        }
+        .feedback-container {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            width: 400px;
+        }
+        .feedback-container h2 {
+            margin-bottom: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+        }
+        .feedback-container label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        .feedback-container input,
+        .feedback-container select,
+        .feedback-container textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .star-rating {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        .star-rating input {
+            display: none;
+        }
+        .star-rating label {
+            font-size: 25px;
+            color: #ccc;
+            cursor: pointer;
+        }
+        .star-rating input:checked ~ label,
+        .star-rating label:hover,
+        .star-rating label:hover ~ label {
+            color: #ffcc00;
+        }
+        .feedback-container .submit-btn {
+            width: 100%;
+            background-color: #ff5733;
+            color: #fff;
+            border: none;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .feedback-container .submit-btn:hover {
+            background-color: #e04e2b;
+        }
+    </style>
+</head>
+<body>
+    <div class="feedback-container">
+        <h2>Customer Reviews and Feedback</h2>
+        <form action="/feed/submit" method="POST">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+            <label for="company">Company Name</label>
+            <input type="text" id="company" name="company" placeholder="Enter your company name" required>
+
+            <label for="service">Service Used</label>
+            <select id="service" name="service" required>
+                <option value="">Select a service</option>
+                <option value="web-development">Web Development</option>
+                <option value="seo">SEO</option>
+                <option value="digital-marketing">Digital Marketing</option>
+                <option value="ecommerce">E-commerce</option>
+            </select>
+
+            <label for="rating">Rating</label>
+            <div class="star-rating">
+                <input type="radio" id="star5" name="rating" value="5" required>
+                <label for="star5">&#9733;</label>
+                <input type="radio" id="star4" name="rating" value="4">
+                <label for="star4">&#9733;</label>
+                <input type="radio" id="star3" name="rating" value="3">
+                <label for="star3">&#9733;</label>
+                <input type="radio" id="star2" name="rating" value="2">
+                <label for="star2">&#9733;</label>
+                <input type="radio" id="star1" name="rating" value="1">
+                <label for="star1">&#9733;</label>
+            </div>
+
+            <label for="feedback">Your Feedback</label>
+            <textarea id="feedback" name="feedback" rows="4" placeholder="Write your feedback here..." required></textarea>
+
+            <button type="submit" class="submit-btn">Submit Feedback</button>
+        </form>
+    </div>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Reviews and Feedback</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f9f9f9;
+        }
+        .feedback-container {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            width: 400px;
+        }
+        .feedback-container h2 {
+            margin-bottom: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+        }
+        .feedback-container label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        .feedback-container input,
+        .feedback-container select,
+        .feedback-container textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .star-rating {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        .star-rating input {
+            display: none;
+        }
+        .star-rating label {
+            font-size: 25px;
+            color: #ccc;
+            cursor: pointer;
+        }
+        .star-rating input:checked ~ label,
+        .star-rating label:hover,
+        .star-rating label:hover ~ label {
+            color: #ffcc00;
+        }
+        .feedback-container .submit-btn {
+            width: 100%;
+            background-color: #ff5733;
+            color: #fff;
+            border: none;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .feedback-container .submit-btn:hover {
+            background-color: #e04e2b;
+        }
+
+        .message {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1.2em;
+        }
+
+        .message.success {
+            color: green;
+        }
+
+        .message.error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <div class="feedback-container">
+        <h2>Customer Reviews and Feedback</h2>
+        <!-- <form id="feedbackForm" enctype="multipart/form-data">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+            <label for="company">Company Name</label>
+            <input type="text" id="company" name="company" placeholder="Enter your company name" required>
+
+            <label for="service">Service Used</label>
+            <select id="service" name="service" required>
+                <option value="">Select a service</option>
+                <option value="web-development">Web Development</option>
+                <option value="seo">SEO</option>
+                <option value="digital-marketing">Digital Marketing</option>
+                <option value="ecommerce">E-commerce</option>
+            </select>
+
+            <label for="rating">Rating</label>
+            <div class="star-rating">
+                <input type="radio" id="star5" name="rating" value="5" required>
+                <label for="star5">&#9733;</label>
+                <input type="radio" id="star4" name="rating" value="4">
+                <label for="star4">&#9733;</label>
+                <input type="radio" id="star3" name="rating" value="3">
+                <label for="star3">&#9733;</label>
+                <input type="radio" id="star2" name="rating" value="2">
+                <label for="star2">&#9733;</label>
+                <input type="radio" id="star1" name="rating" value="1">
+                <label for="star1">&#9733;</label>
+            </div>
+
+            <label for="feedback">Your Feedback</label>
+            <textarea id="feedback" name="feedback" rows="4" placeholder="Write your feedback here..." required></textarea>
+
+            <button type="submit" class="submit-btn">Submit Feedback</button>
+        </form> -->
+        <form id="feedbackForm">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter your name" required>
+        
+            <label for="company">Company Name</label>
+            <input type="text" id="company" name="company" placeholder="Enter your company name" required>
+        
+            <label for="service">Service Used</label>
+            <select id="service" name="service" required>
+                <option value="">Select a service</option>
+                <option value="web-development">Web Development</option>
+                <option value="seo">SEO</option>
+                <option value="digital-marketing">Digital Marketing</option>
+                <option value="ecommerce">E-commerce</option>
+            </select>
+        
+            <label for="rating">Rating</label>
+            <div class="star-rating">
+                <input type="radio" id="star5" name="rating" value="5" required>
+                <label for="star5">&#9733;</label>
+                <input type="radio" id="star4" name="rating" value="4">
+                <label for="star4">&#9733;</label>
+                <input type="radio" id="star3" name="rating" value="3">
+                <label for="star3">&#9733;</label>
+                <input type="radio" id="star2" name="rating" value="2">
+                <label for="star2">&#9733;</label>
+                <input type="radio" id="star1" name="rating" value="1">
+                <label for="star1">&#9733;</label>
+            </div>
+        
+            <label for="feedback">Your Feedback</label>
+            <textarea id="feedback" name="feedback" rows="4" placeholder="Write your feedback here..." required></textarea>
+        
+            <button type="submit" class="submit-btn">Submit Feedback</button>
+        </form>
+        
+
+        <div id="message" class="message"></div>
+    </div>
+
+    <script>
+        document.getElementById('feedbackForm').addEventListener('submit', async function(e) {
+    e.preventDefault(); // Prevent form submission
+
+    const formData = new FormData(this);
+    const data = {
+        name: formData.get('name'),
+        company: formData.get('company'),
+        service: formData.get('service'),
+        rating: formData.get('rating'),
+        feedback: formData.get('feedback')
+    };
+
+    try {
+        const response = await fetch('/feed/submit', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json', // Set the correct content type for JSON
+            },
+            body: JSON.stringify(data) // Send data as JSON
+        });
+
+        const result = await response.json();
+
+        const messageDiv = document.getElementById('message');
+        if (response.ok) {
+            messageDiv.textContent = result.message;
+            messageDiv.className = 'message success';
+            this.reset(); // Reset the form fields after submission
+        } else {
+            messageDiv.textContent = result.message || 'Error submitting feedback.';
+            messageDiv.className = 'message error';
+        }
+    } catch (error) {
+        console.error('Error submitting the feedback:', error);
+        const messageDiv = document.getElementById('message');
+        messageDiv.textContent = 'An unexpected error occurred. Please try again.';
+        messageDiv.className = 'message error';
+    }
+});
+
+    </script>
+</body>
+</html>
+

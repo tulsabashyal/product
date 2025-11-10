@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Development</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* Header styles */
+        /* Header Styles */
+        
+        header {
+    background-color: #2c3e50;
+    color: white;
+    padding: 8px 20px; /* Reduced padding to make the header shorter */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header .logo {
+    display: flex;
+    align-items: center;
+}
+
+header .logo .logo-image {
+    width: 50px;
+    height: 50px;
+    margin-right: 10px;
+    border-radius: 50%;
+}
+
+/* Navigation Styling */
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+nav ul li {
+    margin: 0 10px; /* Reduced margin between items */
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    padding: 6px 12px; /* Reduced padding to make the items smaller */
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+nav ul li a:hover {
+    background-color: #34495e;
+}
+        /* Main section styles */
+        .main {
+            padding: 20px 10%;
+        }
+
+        .main img {
+    max-width: 35%; /* Adjust as needed, e.g., 40%, 30%, etc. */
+    height: auto;
+    margin-bottom: 20px;
+    display: block; /* Ensures proper alignment */
+    margin-left: auto; /* Center-align */
+    margin-right: auto; /* Center-align */
+}
+
+
+        .main h1 {
+            font-size: 24px;
+            color: #333;
+        }
+
+        .main p {
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        /* Footer styles */
+        .footer {
+    background-color: #2c3e50;
+    color: #fff;
+    padding: 20px 10%;
+    font-family: Arial, sans-serif;
+  }
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-logo {
+    text-align: center;
+}
+
+.logo-image {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 10px;
+    background: none;
+    border-radius: 50%;
+}
+
+.footer-logo h2 {
+    font-size: 16px;
+    margin: 0;
+}
+
+.footer-services, .footer-contact {
+    max-width: 200px;
+}
+
+.footer-services h3, .footer-contact h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: red;
+}
+
+.footer-services ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-services ul li {
+    margin: 5px 0;
+}
+
+.footer-services ul li a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.footer-services ul li a:hover {
+    text-decoration: underline;
+}
+
+.footer-contact p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+.footer-copyright {
+    text-align: center;
+    margin-top: 20px;
+    border-top: 1px solid #fff;
+    padding-top: 10px;
+    font-size: 14px;
+}
+    </style>
+</head>
+<body>
+
+  <body>
+    <header class="header">
+        <div class="logo">
+            <a href="../index.html">
+                <img src="../image/Logo.webp" alt="Logo" class="logo-image">
+            </a>
+            
+        </div>
+        <nav class="navbar">
+            <ul>
+                <li><a href="index.html">Home</a></li> <!-- Link to Home page -->
+                <li><a href="../index.html#about-us">About Us</a></li>
+                <li><a href="../index.html#services">Services</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="../index.html#feedback">Feedback</a></li>
+                <li><a href="../index.html#blog">Blog</a></li>
+                <li><a href="../index.html#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+    
+</header>
+
+<main class="main">
+    <img src="/uploads/Web Development Image.jpg" alt="Web Development">
+    <h1>Web Development</h1>
+    <p>AI Software Solutions offer personalized web development services designed to create a dynamic and engaging online presence that truly reflects your brand. Our team of expert developers and designers collaborates closely with you to understand your business goals and target audience, ensuring that your website is tailored to meet your unique needs. From custom website design to robust e-commerce solutions, we provide comprehensive services that make a lasting impression.</p>
+    <p>Our web development process includes creating responsive designs that provide a smooth user experience across all devices, SEO optimization to help your site rank higher in search results, and seamless e-commerce integration to facilitate online sales. We also implement user-friendly content management systems that allow you to easily update and manage your site’s content. By leveraging cutting-edge technology, we ensure that your website is not only visually appealing but also fast, secure, and scalable.</p>
+    <p>AI Software Solutions mean partnering with a dedicated team that prioritizes your satisfaction and long-term success. Offering ongoing support and maintenance to keep your website updated and running smoothly. With a proven track record of helping businesses across various industries achieve their digital goals, we are committed to turning your vision into reality and driving your growth in the digital world. Contact us today to discover how our web development services can elevate your online presence.</p>
+</main>
+
+<footer class="footer">
+    <div class="footer-container">
+      <!-- Logo Section -->
+      <div class="footer-logo">
+        <img src="image/Logo.webp" alt="Logo" class="logo-image">
+        <h2>SOFTWARE SOLUTIONS</h2>
+      </div>
+  
+      <!-- Services Section -->
+      <div class="footer-services">
+        <h3>Our Services</h3>
+        <ul>
+          <li><a href="Service1.html">web-development</a></li>
+          <li><a href="Service2.html">SEO Marketing</a></li>
+          <li><a href="Service3.html">Software Development</a></li>
+          <li><a href="service4.html">Digital Marketing</a></li>
+          <li><a href="Service5.html">E-commerce</a></li>
+        </ul>
+      </div>
+  
+      <!-- Contact Section -->
+      <div class="footer-contact">
+        <h3>Contact Us</h3>
+        <p><strong>Call:</strong> +9779808283909</p>
+        <p><strong>Email:</strong> info@software.com</p>
+      </div>
+    </div>
+  
+    <!-- Copyright Section -->
+    <div class="footer-copyright">
+      <p>&copy;2024.Ai Software Solutions, All Rights Reserved.</p>
+    </div>
+</footer>
+</body>
+</html>
